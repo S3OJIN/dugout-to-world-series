@@ -419,7 +419,7 @@ const ys=Object.keys(by),last=ys[ys.length-1];
 return `<div class="bar"><b>📊 시즌 기록</b></div>`+ys.slice().reverse().map(y=>`<details class="card ar" ${y==last?'open':''}><summary><b>${y}년</b></summary>${by[y].map(b=>{if(!b.L)return `<p class="${b.c}">${b.t}</p>`;const o=S.ngo[b.k],ok=b.L.filter(x=>/협상 성공|조정됐다/.test(x.t)).length,no=b.L.filter(x=>/결렬/.test(x.t)).length,of=b.L.filter(x=>/제시:/.test(x.t)).length;
 return `<div class="ngb"><button class="sm" onclick="tg('${b.k}')">📨 계약 협상 요약 · 제안 확인 ${of}회 · 성공 ${ok} · 결렬 ${no} ${o?'▴ 접기':'▾ 펼치기'}</button>${o?b.L.map(x=>`<p class="m">${x.t}</p>`).join(''):''}</div>`}).join('')}</details>`).join('')}
 function tg(k){S.ngo[k]=!S.ngo[k];render()}
-const kboGrad4=()=>S.collegeGrad===1||(S.collegeGrad==null&&(S.coll==4||(S.coll==1&&S.unYears==4&&S.un>=4)));const fth=()=>S.lg=='MLB'?6:S.lg=='KBO'?(kboGrad4()?7:8):S.lg=='NPB'?8:9;
+const kboGrad4=()=>S.collegeGrad===1||(S.collegeGrad==null&&S.unYears==4&&S.un>=4&&(S.coll==4||S.coll==1));const fth=()=>S.lg=='MLB'?6:S.lg=='KBO'?(kboGrad4()?7:8):S.lg=='NPB'?8:9;
 function svc(M,ij){if(M){S.fy=(S.fy||0)+1;S.nd=0;return}const r=S.hist[S.hist.length-1],d=rn(148,168)-(ij==1?rn(0,16):0)+(S.nd||0),ok=d>=145||(S.pos=='B'?r.g>=96:r.ip>=96);S.nd=0;if(ok)S.fy=(S.fy||0)+1;
 say(`🗓️ 1군 등록일수 ${d}일 → 서비스타임 ${ok?'인정':'불인정'} (누적 ${S.fy||0}/${fth()}시즌)`)}
 function npts(e,k,L,ch,md,ex){if(S.stage!='pro')return;const n=e.n;let p=10,dd=14;
