@@ -36,7 +36,7 @@ h3{font-size:17px;margin:0 0 6px}.tk{display:flex;align-items:center;gap:10px;pa
 .ghost{width:100%;padding:16px;border-radius:16px;background:var(--card);color:var(--mut);font-weight:700;margin-bottom:14px}
 #nv{position:fixed;left:0;right:0;bottom:0;display:flex;max-width:480px;margin:0 auto;background:var(--card);border-radius:24px 24px 0 0;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px #0001;z-index:9}
 #nv button{flex:1;background:none;color:var(--mut);font-size:11px;font-weight:600}#nv button span{display:block;font-size:20px}#nv .on{color:var(--fg)}#tc{padding-bottom:96px}.cm{margin-top:6px}.ar p{margin:0 0 8px}
-.patch-version{display:none;font-size:10px;line-height:1;color:var(--mut);padding:0 0 8px 2px;letter-spacing:.02em}
+.patch-version{position:fixed;left:max(12px,calc((100vw - 480px)/2 + 12px));bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:8;display:block;font-size:10px;line-height:1;color:var(--mut);background:#f1f3f6e8;border:1px solid var(--ln);border-radius:10px;padding:5px 8px;letter-spacing:.02em;pointer-events:none}
 .pg{height:8px;background:var(--ln);border-radius:4px;overflow:hidden;margin:14px 0}.pg i{display:block;height:100%;background:var(--ac)}.bounce{animation:bn .5s infinite alternate}@keyframes bn{to{transform:translateY(-14px) rotate(25deg)}}
 .cel{position:fixed;inset:0;background:#000b;z-index:99;display:grid;place-items:center;overflow:hidden}.cf i{position:absolute;top:-30px;font-style:normal;font-size:26px;animation:fl linear infinite}@keyframes fl{to{transform:translateY(115vh) rotate(360deg)}}
 .cb{position:relative;background:var(--card);border-radius:24px;padding:28px;text-align:center;max-width:320px;animation:pop .5s}@keyframes pop{from{transform:scale(.5);opacity:0}}.cb p{color:var(--mut)}
@@ -66,7 +66,7 @@ details summary{cursor:pointer;font-size:16px;margin-bottom:8px}
 <div class="row"><span>고등학교</span><div style="display:flex;align-items:center"><span id="sb"></span><select id="sc" onchange="sbd()"></select></div></div></div>
 <div class="cta"><button id="nx" class="p" disabled onclick="start()">다음</button></div></div>
 <div id="pk" hidden></div>
-<div id="game" hidden><div id="tc"></div><div class="patch-version">패치 v1.0.1</div><nav id="nv"></nav><p id="hint" hidden></p></div>
+<div id="game" hidden><div id="tc"></div><div class="patch-version">패치 v1.0.2</div><nav id="nv"></nav><p id="hint" hidden></p></div>
 </div>
 <script>
 const $=i=>document.getElementById(i),rn=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,R=Math.random,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),pk=a=>a[rn(0,a.length-1)];
@@ -329,7 +329,7 @@ function player(){return player0()+attrGraph()+physCard()+antiCard()+pitCard()+v
 function record(){return record0()+standingsCard()+fanCard()+`<div class="card"><h3>국가대표 포상 포인트</h3><div class="sub">누적 ${S.pts||0}P (1P = FA 등록일수 1일) · 대표팀 출전 ${S.ncap||0}회</div></div>`+tbl()}
 function act(i){const f=S.pend[i][1];S.recent=[];S.rc=0;TAB=0;S.resumeNotice='';try{f()}finally{saveCareer()}}
 function ret(){if(S.rc)end('은퇴');else{S.rc=1;render()}}
-function render(){if(S.an)return;if(S)saveCareer();show('game');$('tc').innerHTML=[home,react,season,player,record,shop][TAB]();$('nv').innerHTML=TABS.map((x,i)=>`<button class="${i==TAB?'on':''}" onclick="TAB=${i};render()"><span>${x[0]}</span>${x[1]}</button>`).join('');$('game').querySelector('.patch-version').style.display=TAB===0&&S&&S.stage!=='end'?'block':'none'}
+function render(){if(S.an)return;if(S)saveCareer();show('game');$('tc').innerHTML=[home,react,season,player,record,shop][TAB]();$('nv').innerHTML=TABS.map((x,i)=>`<button class="${i==TAB?'on':''}" onclick="TAB=${i};render()"><span>${x[0]}</span>${x[1]}</button>`).join('');}
 function home(){const d=ovr()-S.po,th=fth(),rows=[...S.pend.entries()].sort(([,a],[,b])=>{const p=x=>/다음 해로|다음 시즌/.test(x[0])?0:1;return p(a)-p(b)}).map(([i,[l]])=>{const lg=l.match(/^<i class="lgi[^>]*><\/i>/),m=lg?null:l.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);return `<div class="tk" onclick="act(${i})"><i class="ic2">${lg?lg[0]:m?m[1]:'▶'}</i><div><b>${lg?l.slice(lg[0].length):m?m[2]:l}<u class="dot"></u></b><div class="sub">${subOf(l)}</div></div><span>›</span></div>`});
 const info=[`<div class="tk n"><i class="ic2 b">📈</i><div><b>집중 육성 중</b><div class="sub">${S.foc.map(lab).join(', ')} · ${STY[S.pos][S.sty][0]}</div></div></div>`];
 info.push(mvRow());if(lbOK(S.team))info.push(lbRow());if(S.mil)info.push(`<div class="tk n"><i class="ic2">🪖</i><div><b>병역 ${['','미필','복무 중','해결'][S.mil]}</b><div class="sub">${S.mil==1?(S.nat=='KR'?28:MLIM[S.nat])+'세까지 이행'+(S.nat=='KR'?' · 올림픽/아시안게임 우승 시 면제':''):S.mil==2?`${S.mtype} · ${S.mt}시즌 남음`:'병역 의무를 마쳤어요'}</div></div></div>`);
